@@ -1,0 +1,40 @@
+{
+  "dataset": "data/raw/BTC_USDT.csv",
+  "hourly_rows_after_reindex": 43716,
+  "inserted_missing_hours": 60,
+  "excluded_doji_targets": 6,
+  "rows_without_next_hour": 21,
+  "feature_warmup_and_other_exclusions": 1553,
+  "split_dates": {
+    "train": {
+      "start": "2019-01-04 01:00:00+00:00",
+      "end": "2022-07-16 00:00:00+00:00",
+      "rows": 29467
+    },
+    "validation": {
+      "start": "2022-07-16 01:00:00+00:00",
+      "end": "2023-04-08 07:00:00+00:00",
+      "rows": 6314
+    },
+    "test": {
+      "start": "2023-04-08 08:00:00+00:00",
+      "end": "2023-12-27 10:00:00+00:00",
+      "rows": 6315
+    }
+  },
+  "selected_model": "hist_gradient_boosting",
+  "selected_parameters": {
+    "model__l2_regularization": 1.0,
+    "model__learning_rate": 0.05,
+    "model__max_iter": 100
+  },
+  "validation_selected_threshold": 0.5,
+  "test_metrics": {
+    "accuracy": 0.5477434679334917,
+    "balanced_accuracy": 0.5467821045925894,
+    "precision": 0.5541327124563445,
+    "recall": 0.5898389095415117,
+    "f1": 0.5714285714285714,
+    "roc_auc": 0.5640217761737374
+  }
+}
