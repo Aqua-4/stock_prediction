@@ -1,0 +1,15 @@
+name,category,passed,message
+required schema,generic,True,all required columns are present
+numeric feature types,generic,True,all numeric features have numeric dtypes
+missing values,generic,True,0 columns contain missing values
+duplicate rows,generic,True,0 duplicate rows
+constant columns,generic,True,constant columns: []
+near-constant features,generic,True,no near-constant features
+split no overlap,generic,True,train < validation < test chronologically
+split drift,generic,False,major drift detected (PSI >= 0.25)
+preprocessing transforms,generic,True,"train shape=(30554, 5), validation shape=(6547, 5); no NaNs"
+target class balance,classification,True,2 classes; majority/minority ratio=1.040
+baseline sanity,classification,True,majority accuracy=0.5065; logistic accuracy=0.5065
+core metrics produced,classification,True,4 metric rows exported
+probability quality,classification,True,"log loss, Brier score, and ROC-AUC exported"
+error analysis,classification,True,false positives=2669; false negatives=463; slices exported
