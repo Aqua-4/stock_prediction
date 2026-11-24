@@ -1,6 +1,6 @@
 [project]
 name = "stock-prediction"
-version = "0.1.0"
+version = "1.0.0"
 description = "Predict stock using various models"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,4 +16,9 @@ dependencies = [
     "scikit-learn>=1.7.2",
     "statsmodels>=0.14.5",
     "tensorflow[and-cuda]>=2.20.0",
+]
+
+[dependency-groups]
+dev = [
+    "nbconvert>=7.17.2",
 ]
