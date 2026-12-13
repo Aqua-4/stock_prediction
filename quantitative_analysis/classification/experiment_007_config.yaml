@@ -1,0 +1,29 @@
+experiment: "007"
+data:
+  source: "data/intermediate/BTCUSDT-USDT-M-1h.csv"
+  interval: "1h"
+  timestamp_timezone: "UTC"
+target:
+  timestamp_alignment: "exact_t_plus_1_hour"
+  positive_label: "candle color is green"
+  negative_label: "candle color is red; doji is red"
+  missing_next_hour: "exclude and audit"
+feature_policy: "Features use OHLCV known by the end of timestamp t; no candle-color or target-candle fields as predictors"
+models:
+  - "logistic_regression"
+  - "hist_gradient_boosting"
+validation:
+  method: "expanding_window"
+  min_train_months: 12
+  validation_months: 3
+  reserved_test_months: 6
+  purge_rule: "training timestamp + 1 hour must be strictly before validation start"
+threshold_selection:
+  objective: "maximum pooled validation green F1; ties prefer precision then higher threshold"
+  min: 0.30
+  max: 0.80
+  step: 0.01
+final_test:
+  enabled: false
+  provenance_confirmed: false
+  reason: "Prior experiments used this dataset; the reserved period is not an untouched holdout"

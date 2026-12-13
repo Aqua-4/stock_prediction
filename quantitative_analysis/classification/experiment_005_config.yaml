@@ -1,0 +1,48 @@
+experiment: "005"
+instrument:
+  exchange: "Binance"
+  symbol: "BTCUSDT"
+  market: "USDT-M perpetual"
+  interval: "1h"
+execution:
+  leverage: 1
+  margin_mode: "isolated"
+  position_size_fraction: 1.0
+  notional: 10000.0
+  holding_period_hours: 1
+  entry_timing: "next_candle_open"
+  exit_timing: "next_candle_close"
+stage_a:
+  start: "2022-01-01"
+  end: "2024-01-01"
+stage_b:
+  start: "2024-01-01"
+  end: "2026-11-28"
+  status: "holdout_pending_download"
+cost_scenarios:
+  optimistic:
+    fee_rate_per_side: 0.00025
+    slippage_per_side: 0.0001
+  baseline:
+    fee_rate_per_side: 0.0005
+    slippage_per_side: 0.0002
+  conservative:
+    fee_rate_per_side: 0.0005
+    slippage_per_side: 0.0005
+  stress:
+    fee_rate_per_side: 0.0006
+    slippage_per_side: 0.0010
+confidence_thresholds: [0.50, 0.525, 0.55, 0.575, 0.60]
+bootstrap:
+  repetitions: 2000
+  block_lengths_hours: [24, 72, 168]
+  seed: 42
+  confidence_level: 0.95
+risk:
+  annualization_hours: 8760
+  risk_free_rate: 0.0
+  maintenance_margin_rate: 0.005
+data:
+  include_doji_execution: true
+  exclude_doji_model_target: true
+  source_timezone: "UTC"

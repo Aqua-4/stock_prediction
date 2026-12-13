@@ -1,0 +1,62 @@
+experiment: "006"
+dataset:
+  source: "data/raw/BTC_USDT.csv"
+  interval: "1h"
+  timestamp_timezone: "UTC"
+target:
+  return: "(Close[t+H] - Open[t+1]) / Open[t+1]"
+  positive_label: "return > 0"
+  negative_label: "return < 0"
+  zero_return: "exclude"
+  exact_timestamp_lookup: true
+horizons_hours: [1, 3, 6, 12, 24]
+feature_policy: "Reuse existing Experiment 004 feature sets without changes"
+model_tuning: false
+threshold_tuning: false
+execution_simulation: false
+models:
+  - id: "E00-HGB"
+    source_configuration: "E00-corrected"
+    model: "hist_gradient_boosting"
+    feature_source: "BASE_FEATURES"
+    excluded_features: []
+    feature_count: 18
+  - id: "E08-B-HGB"
+    source_configuration: "E08-B-no-body_pct"
+    model: "hist_gradient_boosting"
+    feature_source: "E08_FEATURES"
+    excluded_features: ["body_pct"]
+    feature_count: 10
+folds:
+  - name: "fold_1_2022_h1"
+    validation_start: "2022-01-01"
+    validation_end_exclusive: "2022-07-01"
+  - name: "fold_2_2022_h2"
+    validation_start: "2022-07-01"
+    validation_end_exclusive: "2023-01-01"
+  - name: "fold_3_2023_h1"
+    validation_start: "2023-01-01"
+    validation_end_exclusive: "2023-07-01"
+  - name: "fold_4_2023_h2"
+    validation_start: "2023-07-01"
+    validation_end_exclusive: "2024-01-01"
+validation:
+  method: "expanding_window"
+  purge_rule: "training_timestamp + horizon_hours < validation_start"
+  regime_feature: "return_volatility_24h"
+  volatility_regimes: ["low", "medium", "high"]
+metrics:
+  primary: ["balanced_accuracy", "roc_auc"]
+  secondary:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "log_loss"
+    - "brier_score"
+    - "ece_10"
+    - "positive_class_prevalence"
+    - "majority_class_baseline_accuracy"
+reporting:
+  validation_status: "development_validation"
+  holdout_claim: false

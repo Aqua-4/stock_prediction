@@ -1,0 +1,72 @@
+{
+  "experiment": "007",
+  "target": "exact next-hour candle color; green=1, red=0, doji=red",
+  "data_audit": {
+    "source_rows": 25489,
+    "invalid_timestamp_rows": 0,
+    "input_was_out_of_order": false,
+    "identical_duplicate_rows_removed": 0,
+    "unique_timestamp_rows": 25489,
+    "missing_hour_timestamps": 0,
+    "invalid_ohlcv_rows": 0,
+    "invalid_or_missing_candle_color_rows": 0,
+    "candle_color_ohlc_mismatches": 0,
+    "start": "2024-01-01T00:00:00+00:00",
+    "end": "2026-11-28T00:00:00+00:00"
+  },
+  "candidate_rows": 25415,
+  "folds": [
+    {
+      "name": "validation_2025_01",
+      "validation_start": "2025-01-01T00:00:00+00:00",
+      "validation_end_exclusive": "2025-04-01T00:00:00+00:00"
+    },
+    {
+      "name": "validation_2025_04",
+      "validation_start": "2025-04-01T00:00:00+00:00",
+      "validation_end_exclusive": "2025-07-01T00:00:00+00:00"
+    },
+    {
+      "name": "validation_2025_07",
+      "validation_start": "2025-07-01T00:00:00+00:00",
+      "validation_end_exclusive": "2025-10-01T00:00:00+00:00"
+    },
+    {
+      "name": "validation_2025_10",
+      "validation_start": "2025-10-01T00:00:00+00:00",
+      "validation_end_exclusive": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "name": "validation_2026_01",
+      "validation_start": "2026-01-01T00:00:00+00:00",
+      "validation_end_exclusive": "2026-04-01T00:00:00+00:00"
+    }
+  ],
+  "reserved_test_start": "2026-06-01T00:00:00+00:00",
+  "reserved_test_end_exclusive": "2026-11-28T00:00:00+00:00",
+  "final_test_evaluated": false,
+  "final_test_status": "not_independent_dataset_previously_exposed",
+  "final_test_metrics": null,
+  "selected_model": "logistic_regression",
+  "selected_threshold": 0.3,
+  "selected_validation_metrics": {
+    "threshold": 0.3,
+    "rows": 10920,
+    "accuracy": 0.49935897435897436,
+    "green_precision": 0.4992672650668621,
+    "green_recall": 1.0,
+    "red_precision": 1.0,
+    "red_recall": 0.00036569756811117204,
+    "macro_f1": 0.3333730780859661,
+    "roc_auc": 0.5269263535346858,
+    "pr_auc": 0.5206696469908527,
+    "brier_score": 0.2497088450884617,
+    "log_loss": 0.6925894874299523,
+    "ece_10": 0.0075651057714868465,
+    "true_negative": 2,
+    "false_positive": 5467,
+    "false_negative": 0,
+    "true_positive": 5451,
+    "predicted_green_rows": 10918
+  }
+}
